@@ -11,10 +11,16 @@ function readJSON(key: string): unknown {
 }
 
 function isAccount(value: unknown): value is Account {
-  return typeof value === 'object' && value !== null
-    && 'name' in value && typeof value.name === 'string'
-    && 'email' in value && typeof value.email === 'string'
-    && 'password' in value && typeof value.password === 'string'
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'name' in value &&
+    typeof value.name === 'string' &&
+    'email' in value &&
+    typeof value.email === 'string' &&
+    'password' in value &&
+    typeof value.password === 'string'
+  )
 }
 
 export function getUsers(): Account[] {
@@ -25,7 +31,7 @@ export function getUsers(): Account[] {
 export function getCurrentUser(): User | null {
   const session = readJSON('currentUser')
   if (!session || typeof session !== 'object' || !('email' in session)) return null
-  const account = getUsers().find(user => user.email === session.email)
+  const account = getUsers().find((user) => user.email === session.email)
   if (!account) return null
   return { name: account.name, email: account.email }
 }
@@ -42,11 +48,12 @@ export function loadCart(user: User | null): Product[] {
   const ids = readJSON(cartKey(user))
   if (!Array.isArray(ids)) return []
   // Цены и названия берём из текущего меню. Удалённые блюда пропускаем.
-  return ids.map(id => products.find(product => product.id === id))
-    .filter(product => product !== undefined)
+  return ids
+    .map((id) => products.find((product) => product.id === id))
+    .filter((product) => product !== undefined)
 }
 
 export function saveCart(user: User | null, cart: Product[]) {
-  const ids = cart.map(product => product.id)
+  const ids = cart.map((product) => product.id)
   localStorage.setItem(cartKey(user), JSON.stringify(ids))
 }

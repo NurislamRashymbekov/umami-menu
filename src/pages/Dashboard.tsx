@@ -12,7 +12,9 @@ export default function Dashboard({ user, onLogout, ...cartProps }: DashboardPro
       <h1 className="text-3xl wrap-anywhere">Здравствуйте, {user.name}!</h1>
       <p className="muted mt-2 mb-6 wrap-anywhere">{user.email}</p>
       <Cart {...cartProps} />
-      <button className="mt-6 font-bold text-brand hover:underline" onClick={onLogout}>Выйти</button>
+      <button className="mt-6 font-bold text-brand hover:underline" onClick={onLogout}>
+        Выйти
+      </button>
     </div>
   )
 }

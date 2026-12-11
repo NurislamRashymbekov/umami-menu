@@ -6,7 +6,7 @@ import { deliveryPrice, freeDeliveryFrom, getDeliveryCost } from '../src/data/de
 
 test('В меню есть хотя бы шесть блюд с уникальными id', () => {
   assert.ok(products.length >= 6)
-  assert.equal(new Set(products.map(product => product.id)).size, products.length)
+  assert.equal(new Set(products.map((product) => product.id)).size, products.length)
 })
 
 test('У каждого блюда есть фотография и положительная цена', () => {

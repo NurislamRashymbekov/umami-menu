@@ -22,7 +22,7 @@ export default function Register() {
     if (password !== repeat) return setError('Пароли не совпадают')
 
     const users = getUsers()
-    if (users.some(user => user.email === address)) {
+    if (users.some((user) => user.email === address)) {
       return setError('Этот e-mail уже зарегистрирован')
     }
     users.push({ name: name.trim(), email: address, password })
@@ -33,14 +33,38 @@ export default function Register() {
   return (
     <form className="panel mx-auto my-10 max-w-md space-y-5" onSubmit={register} noValidate>
       <h1 className="text-3xl">Регистрация</h1>
-      <p className="muted text-sm">Учебный сайт. Используйте вымышленный e-mail и тестовый пароль.</p>
+      <p className="muted text-sm">
+        Учебный сайт. Используйте вымышленный e-mail и тестовый пароль.
+      </p>
       <Field label="Имя" type="text" autoComplete="name" value={name} onChange={setName} />
       <Field label="E-mail" type="email" autoComplete="email" value={email} onChange={setEmail} />
-      <Field label="Пароль" type="password" autoComplete="new-password" placeholder="Минимум 6 символов" value={password} onChange={setPassword} />
-      <Field label="Повторите пароль" type="password" autoComplete="new-password" value={repeat} onChange={setRepeat} />
-      {error && <p role="alert" className="text-red-600 dark:text-red-400">{error}</p>}
+      <Field
+        label="Пароль"
+        type="password"
+        autoComplete="new-password"
+        placeholder="Минимум 6 символов"
+        value={password}
+        onChange={setPassword}
+      />
+      <Field
+        label="Повторите пароль"
+        type="password"
+        autoComplete="new-password"
+        value={repeat}
+        onChange={setRepeat}
+      />
+      {error && (
+        <p role="alert" className="text-red-600 dark:text-red-400">
+          {error}
+        </p>
+      )}
       <button className="primary w-full">Зарегистрироваться</button>
-      <p className="text-center">Уже есть аккаунт? <Link className="font-bold text-brand" to="/login">Войти</Link></p>
+      <p className="text-center">
+        Уже есть аккаунт?{' '}
+        <Link className="font-bold text-brand" to="/login">
+          Войти
+        </Link>
+      </p>
     </form>
   )
 }

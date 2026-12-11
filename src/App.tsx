@@ -53,7 +53,7 @@ export default function App() {
   }
 
   function onRemove(id: number) {
-    const index = cart.findIndex(item => item.id === id)
+    const index = cart.findIndex((item) => item.id === id)
     setCart(cart.filter((_, i) => i !== index))
   }
 
@@ -61,16 +61,42 @@ export default function App() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <Header user={user} onLogout={logout} count={cart.length} dark={dark} onTheme={() => setDark(!dark)} />
+      <Header
+        user={user}
+        onLogout={logout}
+        count={cart.length}
+        dark={dark}
+        onTheme={() => setDark(!dark)}
+      />
       <main className="wrap flex-1">
         <Routes>
           <Route path="/" element={<Home {...cartProps} />} />
-          <Route path="/login" element={user ? <Navigate to="/dashboard" replace /> : <Login onLogin={login} />} />
-          <Route path="/register" element={user ? <Navigate to="/dashboard" replace /> : <Register />} />
-          <Route path="/dashboard" element={user
-            ? <Dashboard user={user} onLogout={logout} {...cartProps} />
-            : <Navigate to="/login" replace />} />
-          <Route path="/cart" element={<div className="mx-auto my-10 max-w-2xl"><Cart {...cartProps} /></div>} />
+          <Route
+            path="/login"
+            element={user ? <Navigate to="/dashboard" replace /> : <Login onLogin={login} />}
+          />
+          <Route
+            path="/register"
+            element={user ? <Navigate to="/dashboard" replace /> : <Register />}
+          />
+          <Route
+            path="/dashboard"
+            element={
+              user ? (
+                <Dashboard user={user} onLogout={logout} {...cartProps} />
+              ) : (
+                <Navigate to="/login" replace />
+              )
+            }
+          />
+          <Route
+            path="/cart"
+            element={
+              <div className="mx-auto my-10 max-w-2xl">
+                <Cart {...cartProps} />
+              </div>
+            }
+          />
           <Route path="/item/:id" element={<Item {...cartProps} />} />
           <Route path="/delivery" element={<Delivery />} />
           <Route path="*" element={<NotFound />} />
