@@ -38,7 +38,7 @@ export default function Home(cartProps: CartProps) {
             {search && <button aria-label="Очистить поиск" onClick={() => setSearch('')}><X size={17} /></button>}
           </div>
         </div>
-        <div className="mt-5 mb-6 flex gap-2 overflow-x-auto px-1 py-1 [scrollbar-width:thin] lg:gap-3">
+        <div className="mt-5 mb-6 flex gap-2 overflow-x-auto px-1 py-1 [scrollbar-width:none] md:flex-wrap lg:gap-3">
           {categories.map(({ name, icon: Icon }) => (
             <button key={name} aria-pressed={category === name} onClick={() => setCategory(name)}
               className="flex shrink-0 items-center gap-2 rounded-full bg-neutral-100 px-5 py-3 text-sm font-bold hover:bg-neutral-200 aria-pressed:bg-ink aria-pressed:text-white dark:bg-neutral-800 dark:hover:bg-neutral-700 dark:aria-pressed:bg-white dark:aria-pressed:text-ink">

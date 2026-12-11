@@ -51,13 +51,13 @@ $salmon: #ff6037;
     border-radius: 22px;
 
     &__photo {
-      width: 145%;
+      width: min(145%, 570px);
       top: 75%;
-      right: -32%;
+      right: max(-32%, -125px);
     }
 
     &__content { padding: 28px 7% 175px; }
-    &__stamp { width: 26px; bottom: 6%; right: 7%; }
+    &__stamp { width: 26px; bottom: 6%; left: 8%; }
     &__waves { mask-image: radial-gradient(ellipse 65% 34% at 93% 2%, black, transparent); }
   }
 }
