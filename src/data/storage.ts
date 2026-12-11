@@ -1,8 +1,8 @@
-import { products } from './products'
+import { products } from './products.ts'
 import type { Account, Product, User } from '../types'
 
 // При первом посещении ключа ещё нет. Если строка испорчена, вернём null.
-function readJSON(key: string) {
+function readJSON(key: string): unknown {
   try {
     return JSON.parse(localStorage.getItem(key) ?? 'null')
   } catch {
@@ -10,19 +10,22 @@ function readJSON(key: string) {
   }
 }
 
+function isAccount(value: unknown): value is Account {
+  return typeof value === 'object' && value !== null
+    && 'name' in value && typeof value.name === 'string'
+    && 'email' in value && typeof value.email === 'string'
+    && 'password' in value && typeof value.password === 'string'
+}
+
 export function getUsers(): Account[] {
-  const accounts: unknown = readJSON('users')
-  if (!Array.isArray(accounts)) return []
-  return accounts.filter(account =>
-    typeof account?.name === 'string' &&
-    typeof account?.email === 'string' &&
-    typeof account?.password === 'string'
-  )
+  const accounts = readJSON('users')
+  return Array.isArray(accounts) ? accounts.filter(isAccount) : []
 }
 
 export function getCurrentUser(): User | null {
   const session = readJSON('currentUser')
-  const account = getUsers().find(user => user.email === session?.email)
+  if (!session || typeof session !== 'object' || !('email' in session)) return null
+  const account = getUsers().find(user => user.email === session.email)
   if (!account) return null
   return { name: account.name, email: account.email }
 }
@@ -36,7 +39,7 @@ function cartKey(user: User | null) {
 }
 
 export function loadCart(user: User | null): Product[] {
-  const ids: unknown = readJSON(cartKey(user))
+  const ids = readJSON(cartKey(user))
   if (!Array.isArray(ids)) return []
   // Цены и названия берём из текущего меню. Удалённые блюда пропускаем.
   return ids.map(id => products.find(product => product.id === id))
