@@ -33,7 +33,7 @@ export default function Login({ onLogin }: LoginProps) {
   return (
     <form className="panel mx-auto my-14 max-w-md space-y-5" onSubmit={login} noValidate>
       <h1 className="text-3xl">Вход в кабинет</h1>
-      {location.state?.registered && <p role="status" className="font-semibold text-green-700 dark:text-green-400">Аккаунт создан. Войдите с новым паролем.</p>}
+      {location.state?.registered && !error && <p role="status" className="font-semibold text-green-700 dark:text-green-400">Аккаунт создан. Войдите с новым паролем.</p>}
       <Field label="E-mail" type="email" autoComplete="email" value={email} onChange={setEmail} />
       <Field label="Пароль" type="password" autoComplete="current-password" value={password} onChange={setPassword} />
       {error && <p role="alert" className="text-red-600 dark:text-red-400">{error}</p>}
