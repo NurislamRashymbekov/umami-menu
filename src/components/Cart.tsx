@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ShoppingBag } from 'lucide-react'
+import { getDeliveryCost } from '../data/delivery'
 import { products } from '../data/products'
 import type { CartProps } from '../types'
 import Quantity from './Quantity'
@@ -7,7 +8,7 @@ import Quantity from './Quantity'
 export default function Cart({ cart, onAdd, onRemove }: CartProps) {
   const selected = products.filter(product => cart.some(item => item.id === product.id))
   const total = cart.reduce((sum, item) => sum + item.price, 0)
-  const delivery = total >= 1000 ? 0 : 100
+  const delivery = getDeliveryCost(total)
 
   if (!cart.length) {
     return (
@@ -34,7 +35,7 @@ export default function Cart({ cart, onAdd, onRemove }: CartProps) {
       ))}
       <div className="my-5 space-y-3">
         <p className="flex justify-between">Блюда <span>{total} сом</span></p>
-        <p className="flex justify-between">Доставка <span>{delivery ? '100 сом' : 'Бесплатно'}</span></p>
+        <p className="flex justify-between">Доставка <span>{delivery ? delivery + ' сом' : 'Бесплатно'}</span></p>
         <p className="flex justify-between text-xl font-extrabold">Итого <span>{total + delivery} сом</span></p>
       </div>
       <p className="muted mb-5 text-sm">Учебная корзина. Заказ не отправляется в ресторан.</p>
