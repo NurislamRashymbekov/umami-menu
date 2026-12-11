@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="90" height="45" viewBox="0 0 90 45">
+  <defs>
+    <g id="fan" fill="#0b1111" stroke="#c4b597" stroke-width="1">
+      <circle r="45"/><circle r="38"/><circle r="31"/><circle r="24"/><circle r="17"/><circle r="10"/><circle r="3"/>
+    </g>
+  </defs>
+  <use href="#fan" x="45" y="22.5"/>
+  <use href="#fan" x="0" y="45"/><use href="#fan" x="90" y="45"/>
+  <use href="#fan" x="45" y="67.5"/>
+  <use href="#fan" x="0" y="90"/><use href="#fan" x="90" y="90"/>
+</svg>

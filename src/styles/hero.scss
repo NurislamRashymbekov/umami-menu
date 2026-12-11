@@ -1,0 +1,63 @@
+$night: #091010;
+$salmon: #ff6037;
+
+@mixin center-height {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 28px;
+  background: $night;
+  color: white;
+
+  &__content {
+    position: relative;
+    padding: clamp(36px, 3.7vw, 58px) 6%;
+  }
+
+  &__photo {
+    @include center-height;
+    width: 87%;
+    right: -13%;
+    top: 45%;
+    max-width: none;
+    mask-image: linear-gradient(to right, transparent, black 24%);
+  }
+
+  &__waves {
+    position: absolute;
+    inset: 0;
+    background-image: url('/waves.svg');
+    opacity: 0.23;
+    mask-image: radial-gradient(ellipse 38% 54% at 100% 105%, black 5%, transparent 100%),
+      radial-gradient(ellipse 25% 54% at 48% -16%, black 0%, transparent 100%);
+  }
+
+  &__stamp {
+    position: absolute;
+    width: 36px;
+    right: 5%;
+    bottom: 13%;
+    color: $salmon;
+    transform: rotate(8deg);
+  }
+
+  @media (max-width: 700px) {
+    border-radius: 22px;
+
+    &__photo {
+      width: 145%;
+      top: 75%;
+      right: -32%;
+    }
+
+    &__content { padding: 28px 7% 175px; }
+    &__stamp { width: 26px; bottom: 6%; right: 7%; }
+    &__waves { mask-image: radial-gradient(ellipse 65% 34% at 93% 2%, black, transparent); }
+  }
+}
