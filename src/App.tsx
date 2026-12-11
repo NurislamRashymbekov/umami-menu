@@ -10,15 +10,8 @@ import Dashboard from './pages/Dashboard'
 import Item from './pages/Item'
 import Delivery from './pages/Delivery'
 import NotFound from './pages/NotFound'
-import { getCurrentUser } from './data/storage'
-import { products } from './data/products'
+import { getCurrentUser, loadCart, saveCart } from './data/storage'
 import type { Product, User } from './types'
-
-function loadCart(user: User | null): Product[] {
-  const ids: number[] = JSON.parse(localStorage.getItem('cart:' + (user?.email || 'guest')) || '[]')
-  return ids.map(id => products.find(product => product.id === id))
-    .filter(product => product !== undefined)
-}
 
 export default function App() {
   const [user, setUser] = useState<User | null>(getCurrentUser)
@@ -33,8 +26,7 @@ export default function App() {
   }, [dark])
 
   useEffect(() => {
-    const ids = cart.map(product => product.id)
-    localStorage.setItem('cart:' + (user?.email || 'guest'), JSON.stringify(ids))
+    saveCart(user, cart)
   }, [cart, user])
 
   useEffect(() => {
